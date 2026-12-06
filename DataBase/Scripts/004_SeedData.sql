@@ -11,7 +11,14 @@ INSERT INTO Restaurants (Code, Address, City, Country, ZipCode, PhoneNumber, Ema
 VALUES
     ('REST-001', '123 Ben Yehuda St', 'Tel Aviv', 'Israel', '61234', '+972-3-5555555', 'info@meddelights.co.il', 'www.meddelights.co.il', '10:00:00', '23:00:00', 1),
     ('REST-002', '456 King George St', 'Jerusalem', 'Israel', '94226', '+972-2-6666666', 'info@kosherkitchen.co.il', 'www.kosherkitchen.co.il', '11:00:00', '22:00:00', 1),
-    ('REST-003', '789 Ibn Gabirol St', 'Tel Aviv', 'Israel', '62765', '+972-3-7777777', 'info@grillmaster.co.il', 'www.grillmaster.co.il', '12:00:00', '23:59:00', 1)
+    ('REST-003', '789 Ibn Gabirol St', 'Tel Aviv', 'Israel', '62765', '+972-3-7777777', 'info@grillmaster.co.il', 'www.grillmaster.co.il', '12:00:00', '23:59:00', 1),
+    ('REST-004', '12 HaNamal St', 'Ashkelon', 'Israel', '78201', '+972-8-5555555', 'info@coastaltable.co.il', 'www.coastaltable.co.il', '10:00:00', '23:00:00', 1),
+    ('REST-005', '25 HaOrgim St', 'Ashdod', 'Israel', '77100', '+972-8-5555556', 'info@portsidekitchen.co.il', 'www.portsidekitchen.co.il', '10:00:00', '23:00:00', 1),
+    ('REST-006', '8 HaNadiv St', 'Herzliya', 'Israel', '46500', '+972-9-5555555', 'info@marinabistro.co.il', 'www.marinabistro.co.il', '10:00:00', '23:00:00', 1),
+    ('REST-007', '16 HaAtsmaut St', 'Netanya', 'Israel', '42200', '+972-9-5555556', 'info@bluewavegrill.co.il', 'www.bluewavegrill.co.il', '10:00:00', '23:00:00', 1),
+    ('REST-008', '31 HaRav Kook St', 'Bat Yam', 'Israel', '59300', '+972-3-5555556', 'info@sunsetbay.co.il', 'www.sunsetbay.co.il', '10:00:00', '23:00:00', 1),
+    ('REST-009', '4 HaNamal St', 'Haifa', 'Israel', '33261', '+972-4-5555555', 'info@carmelgarden.co.il', 'www.carmelgarden.co.il', '10:00:00', '23:00:00', 1),
+    ('REST-010', '22 HaAtzmaut St', 'Haifa', 'Israel', '33033', '+972-4-5555556', 'info@harborhouse.co.il', 'www.harborhouse.co.il', '10:00:00', '23:00:00', 1)
 GO
 
 -- ====================================================================
@@ -61,7 +68,42 @@ VALUES
     -- Restaurant 3 - Hebrew
     (3, 'he', N'מאסטר גריל', N'התמחויות BBQ וצלייה'),
     -- Restaurant 3 - Russian
-    (3, 'ru', N'Мастер Гриля', N'Барбекю и специальные блюда на гриле')
+    (3, 'ru', N'Мастер Гриля', N'Барбекю и специальные блюда на гриле'),
+
+    -- Restaurant 4 - Coastal Table (Ashkelon)
+    (4, 'en', 'Coastal Table', 'Fresh seafood and Mediterranean flavors by the coast'),
+    (4, 'he', N'שולחן החוף', N'מאכלי ים טריים וטעמים ים תיכוניים ליד החוף'),
+    (4, 'ru', N'Прибрежный Стол', N'Свежие морепродукты и средиземноморские вкусы у побережья'),
+
+    -- Restaurant 5 - Portside Kitchen (Ashdod)
+    (5, 'en', 'Portside Kitchen', 'A welcoming kitchen inspired by the flavors of the port'),
+    (5, 'he', N'מטבח הנמל', N'מטבח מזמין בהשראת הטעמים של הנמל'),
+    (5, 'ru', N'Портовая Кухня', N'Уютная кухня, вдохновленная вкусами порта'),
+
+    -- Restaurant 6 - Marina Bistro (Herzliya)
+    (6, 'en', 'Marina Bistro', 'Relaxed dining with fresh seasonal ingredients'),
+    (6, 'he', N'ביסטרו המרינה', N'ארוחה נינוחה עם מרכיבים עונתיים טריים'),
+    (6, 'ru', N'Бистро Марина', N'Непринужденная атмосфера и свежие сезонные продукты'),
+
+    -- Restaurant 7 - Blue Wave Grill (Netanya)
+    (7, 'en', 'Blue Wave Grill', 'Grilled specialties inspired by the Mediterranean'),
+    (7, 'he', N'גריל הגל הכחול', N'מנות גריל בהשראת הים התיכון'),
+    (7, 'ru', N'Гриль Синяя Волна', N'Блюда на гриле в средиземноморском стиле'),
+
+    -- Restaurant 8 - Sunset Bay (Bat Yam)
+    (8, 'en', 'Sunset Bay', 'Mediterranean dining with warm hospitality'),
+    (8, 'he', N'מפרץ השקיעה', N'מטבח ים תיכוני ואירוח חם'),
+    (8, 'ru', N'Бухта Заката', N'Средиземноморская кухня и теплое гостеприимство'),
+
+    -- Restaurant 9 - Carmel Garden (Haifa)
+    (9, 'en', 'Carmel Garden', 'Garden-inspired dishes made with fresh local produce'),
+    (9, 'he', N'גן הכרמל', N'מנות בהשראת הגן עם תוצרת מקומית טרייה'),
+    (9, 'ru', N'Сад Кармель', N'Блюда из свежих местных продуктов с вдохновением сада'),
+
+    -- Restaurant 10 - Harbor House (Haifa)
+    (10, 'en', 'Harbor House', 'A vibrant spot for seafood and classic favorites'),
+    (10, 'he', N'בית הנמל', N'מקום תוסס למאכלי ים ולמנות אהובות'),
+    (10, 'ru', N'Дом у Гавани', N'Оживленное место с морепродуктами и любимой классикой')
 GO
 
 -- ====================================================================
@@ -87,7 +129,35 @@ VALUES
     (3, 'T2', 4, 1),
     (3, 'T3', 6, 1),
     (3, 'T4', 8, 1),
-    (3, 'T5', 8, 1)
+    (3, 'T5', 8, 1),
+    -- Restaurant 4 tables
+    (4, 'T1', 2, 1),
+    (4, 'T2', 4, 1),
+    (4, 'VIP-1', 8, 1),
+    -- Restaurant 5 tables
+    (5, 'T1', 2, 1),
+    (5, 'T2', 4, 1),
+    (5, 'VIP-1', 8, 1),
+    -- Restaurant 6 tables
+    (6, 'T1', 2, 1),
+    (6, 'T2', 4, 1),
+    (6, 'VIP-1', 8, 1),
+    -- Restaurant 7 tables
+    (7, 'T1', 2, 1),
+    (7, 'T2', 4, 1),
+    (7, 'VIP-1', 8, 1),
+    -- Restaurant 8 tables
+    (8, 'T1', 2, 1),
+    (8, 'T2', 4, 1),
+    (8, 'VIP-1', 8, 1),
+    -- Restaurant 9 tables
+    (9, 'T1', 2, 1),
+    (9, 'T2', 4, 1),
+    (9, 'VIP-1', 8, 1),
+    -- Restaurant 10 tables
+    (10, 'T1', 2, 1),
+    (10, 'T2', 4, 1),
+    (10, 'VIP-1', 8, 1)
 GO
 
 -- ====================================================================

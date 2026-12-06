@@ -31,6 +31,9 @@ export const russian: Translations = {
     dessertsAlt: 'Десерты',
     exclusiveAlt: 'Эксклюзивное меню',
     viewMenuButton: 'СМОТРЕТЬ МЕНЮ',
+    chooseLocation: 'ВЫБЕРИТЕ ГОРОД',
+    previousCities: 'Предыдущие города',
+    nextCities: 'Следующие города',
   },
 
   footer: {

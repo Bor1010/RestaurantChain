@@ -1,7 +1,7 @@
 import React from 'react';
 import './Hero.css';
-import heroSteakImg from './Images/hero-steak.jpg';
-import heroFishImg from './Images/hero-fish.jpg';
+import heroSteakImg from './Images/shaslik.jpg';
+import heroFishImg from './Images/friedFish.jpg';
 import { useTranslations } from '../../locales/LanguageContext';
 
 interface HeroProps {

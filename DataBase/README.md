@@ -127,10 +127,17 @@ DataBase/
 
 The `004_SeedData.sql` script creates:
 
-### Restaurants (3 sample restaurants)
+### Restaurants (10 sample restaurants)
 1. **Mediterranean Delights** (Tel Aviv)
 2. **Kosher Kitchen** (Jerusalem)
 3. **Grill Master** (Tel Aviv)
+4. **Coastal Table** (Ashkelon)
+5. **Portside Kitchen** (Ashdod)
+6. **Marina Bistro** (Herzliya)
+7. **Blue Wave Grill** (Netanya)
+8. **Sunset Bay** (Bat Yam)
+9. **Carmel Garden** (Haifa)
+10. **Harbor House** (Haifa)
 
 ### Menu Items (10 sample items)
 - Hummus

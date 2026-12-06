@@ -28,6 +28,9 @@ export const english = {
     dessertsAlt: 'Desserts',
     exclusiveAlt: 'Exclusive menu',
     viewMenuButton: 'VIEW MENU',
+    chooseLocation: 'CHOOSE YOUR LOCATION',
+    previousCities: 'Previous cities',
+    nextCities: 'Next cities',
   },
   footer: {
     hours: '11:00 - 24:00',

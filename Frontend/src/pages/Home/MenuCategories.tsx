@@ -1,85 +1,140 @@
-import React from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import './MenuCategories.css';
 
-import grillMeatImg from './Images/grill-meat.jpg';
-import seafoodImg from './Images/seafood.jpg';
-import dessertsImg from './Images/desserts.jpg';
-import exclusiveImg from './Images/exclusive.jpg';
-import { useTranslations } from '../../locales/LanguageContext';
-
-interface MenuCategory {
-  id: string;
-  title: string;
-  image: string;
-  alt: string;
-}
+import arrowLeftImg from './Images/ArrowLeft.png';
+import arrowRightImg from './Images/ArrowRight.png';
+import ashDodImg from './Images/Ashdod.png';
+import ashkelonImg from './Images/Ashkelon.png';
+import batYamImg from './Images/Bat Yam.png';
+import haifaImg from './Images/Haifa.png';
+import herzliyaImg from './Images/Herzliya.png';
+import jerusalemImg from './Images/Jerusalem.png';
+import netanyaImg from './Images/Netanya.png';
+import telAvivImg from './Images/Tel Aviv.png';
+import { useLanguage, useTranslations } from '../../locales/LanguageContext';
+import { getRestaurants } from '../../services/restaurantsService';
 
 interface MenuCategoriesProps {
   onOpenMenu: () => void;
 }
 
+const cityImages: Record<string, string> = {
+  Ashdod: ashDodImg,
+  Ashkelon: ashkelonImg,
+  'Bat Yam': batYamImg,
+  Haifa: haifaImg,
+  Herzliya: herzliyaImg,
+  Jerusalem: jerusalemImg,
+  Netanya: netanyaImg,
+  'Tel Aviv': telAvivImg,
+};
+
 export const MenuCategories: React.FC<MenuCategoriesProps> = ({ onOpenMenu }) => {
   const t = useTranslations();
+  const { language } = useLanguage();
+  const [cities, setCities] = useState<string[]>([]);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
 
-  const categories: MenuCategory[] = [
-    {
-      id: 'grill-meat',
-      title: t.menu.grillMeat,
-      image: grillMeatImg,
-      alt: t.menu.grillMeatAlt
-    },
-    {
-      id: 'seafood',
-      title: t.menu.seafood,
-      image: seafoodImg,
-      alt: t.menu.seafoodAlt
-    },
-    {
-      id: 'desserts',
-      title: t.menu.desserts,
-      image: dessertsImg,
-      alt: t.menu.dessertsAlt
-    },
-    {
-      id: 'exclusive',
-      title: t.menu.exclusive,
-      image: exclusiveImg,
-      alt: t.menu.exclusiveAlt
+  useEffect(() => {
+    let isCurrentRequest = true;
+
+    getRestaurants(language)
+      .then((restaurants) => {
+        if (isCurrentRequest) {
+          setCities([...new Set(restaurants.map((restaurant) => restaurant.city))]);
+        }
+      })
+      .catch(() => {
+        if (isCurrentRequest) {
+          setCities([]);
+        }
+      });
+
+    return () => {
+      isCurrentRequest = false;
+    };
+  }, [language]);
+
+  const updateArrows = () => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const firstCard = track.firstElementChild;
+    const lastCard = track.lastElementChild;
+    if (!(firstCard instanceof HTMLElement) || !(lastCard instanceof HTMLElement)) {
+      setCanScrollLeft(false);
+      setCanScrollRight(false);
+      return;
     }
-  ];
+
+    const trackBounds = track.getBoundingClientRect();
+    const visibleLeft = trackBounds.left + track.clientLeft;
+    const visibleRight = visibleLeft + track.clientWidth;
+    setCanScrollLeft(firstCard.getBoundingClientRect().left < visibleLeft - 1);
+    setCanScrollRight(lastCard.getBoundingClientRect().right > visibleRight + 1);
+  };
+
+  useEffect(() => {
+    updateArrows();
+    window.addEventListener('resize', updateArrows);
+    return () => window.removeEventListener('resize', updateArrows);
+  }, [cities]);
+
+  const scrollCities = (direction: 1 | -1) => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const firstCard = track.querySelector<HTMLElement>('.city-card');
+    if (!firstCard) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    const step = firstCard.getBoundingClientRect().width + gap;
+    track.scrollBy({ left: step * direction, behavior: 'smooth' });
+  };
 
   return (
     <section className="menu-categories-section" id="menu">
-      <div className="menu-categories-container">
-        <button className="menu-categories-button" onClick={onOpenMenu}>{t.menu.sectionTitle}</button>
+        <div className="cities-panel">
 
-        <div className="categories-grid">
-          {categories.map((category) => (
-            <div key={category.id} className="category-card">
-              {/* Card Title */}
-              <div className="category-card-header">
-                <h3 className="category-title">{category.title}</h3>
-              </div>
+          <h2 className="cities-title">{t.menu.chooseLocation}</h2>
 
-              {/* Card Image Container with White Background Box */}
-              <div className="category-image-box">
-                <img 
-                  src={category.image} 
-                  alt={category.alt} 
-                  className="category-image"
-                />
-              </div>
+          <div className="cities-carousel">
+            <button
+              type="button"
+              className="cities-arrow cities-arrow-prev"
+              aria-label={t.menu.previousCities}
+              disabled={!canScrollLeft}
+              onClick={() => scrollCities(-1)}
+            >
+              <img src={arrowLeftImg} alt="" className="cities-arrow-image" />
+            </button>
 
-              {/* Card Action Button */}
-              <div className="category-card-footer">
-                <button className="category-button">
-                  {t.menu.viewMenuButton}
+            <div className="cities-track" ref={trackRef} onScroll={updateArrows}>
+              {cities.map((city) => (
+                <button key={city} type="button" className="city-card" onClick={onOpenMenu}>
+                  <h3 className="city-title">{city}</h3>
+                  <img
+                    src={cityImages[city]}
+                    alt={city}
+                    className="city-image"
+                  />
                 </button>
-              </div>
+              ))}
             </div>
-          ))}
+
+            <button
+              type="button"
+              className="cities-arrow cities-arrow-next"
+              aria-label={t.menu.nextCities}
+              disabled={!canScrollRight}
+              onClick={() => scrollCities(1)}
+            >
+              <img src={arrowRightImg} alt="" className="cities-arrow-image" />
+            </button>
+          </div>
         </div>
-      </div>
     </section>
   );
 };

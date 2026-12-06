@@ -15,5 +15,7 @@ SELECT TOP (1000) r.[RestaurantId]
       ,[CreatedAt]
       ,[UpdatedAt]
   FROM [RestaurantChain].[dbo].[Restaurants] r
-  join [RestaurantTranslations] rt on r.RestaurantId = rt.RestaurantId
-  where rt.LanguageCode = 'ru'
+  INNER JOIN [RestaurantTranslations] rt on r.RestaurantId = rt.RestaurantId and rt.LanguageCode = 'ru'
+
+
+  --select * from [Restaurants]

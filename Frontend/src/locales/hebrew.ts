@@ -29,6 +29,9 @@ export const hebrew: Translations = {
     dessertsAlt: 'קינוחים',
     exclusiveAlt: 'תפריט אקסקלוסיבי',
     viewMenuButton: 'לתפריט',
+    chooseLocation: 'בחרו את המיקום שלכם',
+    previousCities: 'הערים הקודמות',
+    nextCities: 'הערים הבאות',
   },
   footer: {
     hours: '24:00 - 11:00',
