@@ -22,7 +22,7 @@ BEGIN
         rt.Name,
         rt.Description,
         r.Address,
-        r.City,
+        c.CityName,
         r.Country,
         r.ZipCode,
         r.PhoneNumber,
@@ -32,6 +32,7 @@ BEGIN
         r.Website,
         rt.LanguageCode
     FROM Restaurants r
+    INNER JOIN Cities c ON r.CityId = c.CityId
     INNER JOIN RestaurantTranslations rt ON r.RestaurantId = rt.RestaurantId
     WHERE r.RestaurantId = @RestaurantId 
         AND rt.LanguageCode = @LanguageCode
@@ -52,12 +53,13 @@ BEGIN
         rt.Name,
         rt.Description,
         r.Address,
-        r.City,
+        c.CityName,
         r.PhoneNumber,
         r.Email,
         r.OpeningTime,
         r.ClosingTime
     FROM Restaurants r
+    INNER JOIN Cities c ON r.CityId = c.CityId
     INNER JOIN RestaurantTranslations rt ON r.RestaurantId = rt.RestaurantId
     WHERE r.IsActive = 1 
         AND rt.LanguageCode = @LanguageCode

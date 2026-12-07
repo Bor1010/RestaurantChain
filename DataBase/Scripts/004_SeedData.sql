@@ -5,20 +5,81 @@ USE RestaurantChain
 GO
 
 -- ====================================================================
+-- Insert Sample Cities FIRST
+-- ====================================================================
+INSERT INTO Cities (CityName)
+VALUES
+    ('Tel Aviv'),
+    ('Jerusalem'),
+    ('Ashkelon'),
+    ('Ashdod'),
+    ('Herzliya'),
+    ('Netanya'),
+    ('Bat Yam'),
+    ('Haifa')
+GO
+
+-- ====================================================================
+-- Insert Cities Translations (English, Hebrew, Russian)
+-- ====================================================================
+INSERT INTO CitiesTranslations (CityId, LanguageCode, CityName)
+VALUES
+    -- Tel Aviv (CityId 1)
+    (1, 'en', 'Tel Aviv'),
+    (1, 'he', N'תל אביב'),
+    (1, 'ru', N'Тель-Авив'),
+
+    -- Jerusalem (CityId 2)
+    (2, 'en', 'Jerusalem'),
+    (2, 'he', N'ירושלים'),
+    (2, 'ru', N'Иерусалим'),
+
+    -- Ashkelon (CityId 3)
+    (3, 'en', 'Ashkelon'),
+    (3, 'he', N'אשקלון'),
+    (3, 'ru', N'Ашкелон'),
+
+    -- Ashdod (CityId 4)
+    (4, 'en', 'Ashdod'),
+    (4, 'he', N'אשדוד'),
+    (4, 'ru', N'Ашдод'),
+
+    -- Herzliya (CityId 5)
+    (5, 'en', 'Herzliya'),
+    (5, 'he', N'הרצליה'),
+    (5, 'ru', N'Герцлия'),
+
+    -- Netanya (CityId 6)
+    (6, 'en', 'Netanya'),
+    (6, 'he', N'נתניה'),
+    (6, 'ru', N'Нетания'),
+
+    -- Bat Yam (CityId 7)
+    (7, 'en', 'Bat Yam'),
+    (7, 'he', N'בת ים'),
+    (7, 'ru', N'Бат-Ям'),
+
+    -- Haifa (CityId 8)
+    (8, 'en', 'Haifa'),
+    (8, 'he', N'חיפה'),
+    (8, 'ru', N'Хайфа')
+GO
+
+-- ====================================================================
 -- Insert Sample Restaurants FIRST (before foreign keys reference them)
 -- ====================================================================
-INSERT INTO Restaurants (Code, Address, City, Country, ZipCode, PhoneNumber, Email, Website, OpeningTime, ClosingTime, IsActive)
+INSERT INTO Restaurants (Code, Address, CityId, Country, ZipCode, PhoneNumber, Email, Website, OpeningTime, ClosingTime, IsActive)
 VALUES
-    ('REST-001', '123 Ben Yehuda St', 'Tel Aviv', 'Israel', '61234', '+972-3-5555555', 'info@meddelights.co.il', 'www.meddelights.co.il', '10:00:00', '23:00:00', 1),
-    ('REST-002', '456 King George St', 'Jerusalem', 'Israel', '94226', '+972-2-6666666', 'info@kosherkitchen.co.il', 'www.kosherkitchen.co.il', '11:00:00', '22:00:00', 1),
-    ('REST-003', '789 Ibn Gabirol St', 'Tel Aviv', 'Israel', '62765', '+972-3-7777777', 'info@grillmaster.co.il', 'www.grillmaster.co.il', '12:00:00', '23:59:00', 1),
-    ('REST-004', '12 HaNamal St', 'Ashkelon', 'Israel', '78201', '+972-8-5555555', 'info@coastaltable.co.il', 'www.coastaltable.co.il', '10:00:00', '23:00:00', 1),
-    ('REST-005', '25 HaOrgim St', 'Ashdod', 'Israel', '77100', '+972-8-5555556', 'info@portsidekitchen.co.il', 'www.portsidekitchen.co.il', '10:00:00', '23:00:00', 1),
-    ('REST-006', '8 HaNadiv St', 'Herzliya', 'Israel', '46500', '+972-9-5555555', 'info@marinabistro.co.il', 'www.marinabistro.co.il', '10:00:00', '23:00:00', 1),
-    ('REST-007', '16 HaAtsmaut St', 'Netanya', 'Israel', '42200', '+972-9-5555556', 'info@bluewavegrill.co.il', 'www.bluewavegrill.co.il', '10:00:00', '23:00:00', 1),
-    ('REST-008', '31 HaRav Kook St', 'Bat Yam', 'Israel', '59300', '+972-3-5555556', 'info@sunsetbay.co.il', 'www.sunsetbay.co.il', '10:00:00', '23:00:00', 1),
-    ('REST-009', '4 HaNamal St', 'Haifa', 'Israel', '33261', '+972-4-5555555', 'info@carmelgarden.co.il', 'www.carmelgarden.co.il', '10:00:00', '23:00:00', 1),
-    ('REST-010', '22 HaAtzmaut St', 'Haifa', 'Israel', '33033', '+972-4-5555556', 'info@harborhouse.co.il', 'www.harborhouse.co.il', '10:00:00', '23:00:00', 1)
+    ('REST-001', '123 Ben Yehuda St', 1, 'Israel', '61234', '+972-3-5555555', 'info@meddelights.co.il', 'www.meddelights.co.il', '10:00:00', '23:00:00', 1),
+    ('REST-002', '456 King George St', 2, 'Israel', '94226', '+972-2-6666666', 'info@kosherkitchen.co.il', 'www.kosherkitchen.co.il', '11:00:00', '22:00:00', 1),
+    ('REST-003', '789 Ibn Gabirol St', 1, 'Israel', '62765', '+972-3-7777777', 'info@grillmaster.co.il', 'www.grillmaster.co.il', '12:00:00', '23:59:00', 1),
+    ('REST-004', '12 HaNamal St', 3, 'Israel', '78201', '+972-8-5555555', 'info@coastaltable.co.il', 'www.coastaltable.co.il', '10:00:00', '23:00:00', 1),
+    ('REST-005', '25 HaOrgim St', 4, 'Israel', '77100', '+972-8-5555556', 'info@portsidekitchen.co.il', 'www.portsidekitchen.co.il', '10:00:00', '23:00:00', 1),
+    ('REST-006', '8 HaNadiv St', 5, 'Israel', '46500', '+972-9-5555555', 'info@marinabistro.co.il', 'www.marinabistro.co.il', '10:00:00', '23:00:00', 1),
+    ('REST-007', '16 HaAtsmaut St', 6, 'Israel', '42200', '+972-9-5555556', 'info@bluewavegrill.co.il', 'www.bluewavegrill.co.il', '10:00:00', '23:00:00', 1),
+    ('REST-008', '31 HaRav Kook St', 7, 'Israel', '59300', '+972-3-5555556', 'info@sunsetbay.co.il', 'www.sunsetbay.co.il', '10:00:00', '23:00:00', 1),
+    ('REST-009', '4 HaNamal St', 8, 'Israel', '33261', '+972-4-5555555', 'info@carmelgarden.co.il', 'www.carmelgarden.co.il', '10:00:00', '23:00:00', 1),
+    ('REST-010', '22 HaAtzmaut St', 8, 'Israel', '33033', '+972-4-5555556', 'info@harborhouse.co.il', 'www.harborhouse.co.il', '10:00:00', '23:00:00', 1)
 GO
 
 -- ====================================================================

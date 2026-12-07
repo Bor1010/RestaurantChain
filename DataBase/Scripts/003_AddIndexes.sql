@@ -28,7 +28,7 @@ GO
 CREATE INDEX IX_Restaurants_IsActive ON Restaurants(IsActive)
 GO
 
-CREATE INDEX IX_Restaurants_City ON Restaurants(City)
+CREATE INDEX IX_Restaurants_CityId ON Restaurants(CityId)
 GO
 
 -- ====================================================================

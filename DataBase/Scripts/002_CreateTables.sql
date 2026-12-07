@@ -5,6 +5,28 @@ USE RestaurantChain
 GO
 
 -- ====================================================================
+-- CITIES Table
+-- ====================================================================
+CREATE TABLE Cities (
+    CityId INT PRIMARY KEY IDENTITY(1,1),
+    CityName NVARCHAR(100) NOT NULL UNIQUE
+)
+GO
+
+-- ====================================================================
+-- TRANSLATIONS Table (Multi-language support for various entities)
+-- Supports translations for: Cities, Restaurants, MenuCategories, MenuItems, etc.
+-- ====================================================================
+CREATE TABLE CitiesTranslations (
+    CityId INT NOT NULL,
+    LanguageCode NVARCHAR(5) NOT NULL, -- 'en', 'he', 'ru'
+    CityName NVARCHAR(200),
+    CONSTRAINT PK_CitiesTranslations PRIMARY KEY (CityId, LanguageCode),
+    CONSTRAINT FK_CitiesTranslations_Cities FOREIGN KEY (CityId) REFERENCES Cities(CityId) ON DELETE CASCADE
+)
+GO
+
+-- ====================================================================
 -- EMPLOYEES Table (Managers and Admins)
 -- ====================================================================
 CREATE TABLE Employees (
@@ -47,7 +69,7 @@ CREATE TABLE Restaurants (
     RestaurantId INT PRIMARY KEY IDENTITY(1,1),
     Code NVARCHAR(50) NOT NULL UNIQUE,
     Address NVARCHAR(500) NOT NULL,
-    City NVARCHAR(100) NOT NULL,
+    CityId INT NOT NULL,
     Country NVARCHAR(100) NOT NULL,
     ZipCode NVARCHAR(20),
     PhoneNumber NVARCHAR(20) NOT NULL,
@@ -57,7 +79,9 @@ CREATE TABLE Restaurants (
     ClosingTime TIME NOT NULL, -- e.g., 23:00
     IsActive BIT NOT NULL DEFAULT 1,
     CreatedAt DATETIME2(2) NOT NULL DEFAULT SYSUTCDATETIME(),
-    UpdatedAt DATETIME2(2) NOT NULL DEFAULT SYSUTCDATETIME()
+    UpdatedAt DATETIME2(2) NOT NULL DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT FK_Restaurants_Cities FOREIGN KEY (CityId) REFERENCES Cities(CityId) ON DELETE NO ACTION
+)
 )
 GO
 

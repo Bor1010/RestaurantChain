@@ -19,3 +19,5 @@ and mi.RestaurantId = 2
 
 order by CategoryId
 
+
+--Edit > IntelliSense > Refresh Local Cache
