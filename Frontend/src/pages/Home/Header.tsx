@@ -10,10 +10,12 @@ const LANGUAGE_OPTIONS: { code: Language; label: string }[] = [
 ];
 
 interface HeaderProps {
+  onAboutClick?: () => void;
   onContactsClick?: () => void;
+  onMenuClick?: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onContactsClick }) => {
+export const Header: React.FC<HeaderProps> = ({ onAboutClick, onContactsClick, onMenuClick }) => {
   const t = useTranslations();
   const { language, setLanguage } = useLanguage();
 
@@ -72,8 +74,34 @@ export const Header: React.FC<HeaderProps> = ({ onContactsClick }) => {
       {/* Navigation Bar with Gold Background */}
       <nav className="header-nav">
         <ul className="nav-list">
-          <li className="nav-item"><a href="#about" className="nav-link">{t.header.navAbout}</a></li>
-          <li className="nav-item"><a href="#menu" className="nav-link">{t.header.navMenu}</a></li>
+          <li className="nav-item">
+            <a
+              href="#about"
+              className="nav-link"
+              onClick={(event) => {
+                if (onAboutClick) {
+                  event.preventDefault();
+                  onAboutClick();
+                }
+              }}
+            >
+              {t.header.navAbout}
+            </a>
+          </li>
+          <li className="nav-item">
+            <a
+              href="#menu"
+              className="nav-link"
+              onClick={(event) => {
+                if (onMenuClick) {
+                  event.preventDefault();
+                  onMenuClick();
+                }
+              }}
+            >
+              {t.header.navMenu}
+            </a>
+          </li>
           <li className="nav-item"><a href="#gallery" className="nav-link">{t.header.navGallery}</a></li>
           <li className="nav-item">
             <a

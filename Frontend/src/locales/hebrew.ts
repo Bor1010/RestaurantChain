@@ -97,4 +97,9 @@ export const hebrew: Translations = {
     email: 'דוא״ל',
     hours: 'שעות פעילות',
   },
+  about: {
+    description: 'רשת מסעדות זו נוצרה כדי ללמוד על אפשרויות הפיתוח בעזרת בינה מלאכותית.',
+    developer: 'מפתח: Boris',
+    backHome: 'חזרה לדף הבית',
+  },
 };

@@ -101,4 +101,9 @@ export const russian: Translations = {
     email: 'Почта',
     hours: 'Время работы',
   },
+  about: {
+    description: 'Данная сеть ресторанов была создана с целью изучения возможностей разработки с помощью ИИ.',
+    developer: 'Разработчик: Boris',
+    backHome: 'На главную',
+  },
 };

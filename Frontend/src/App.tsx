@@ -3,6 +3,7 @@ import { Header } from './pages/Home/Header';
 import { Hero } from './pages/Home/Hero';
 import { MenuCategories } from './pages/Home/MenuCategories';
 import { Footer } from './pages/Home/Footer';
+import { AboutPage } from './pages/About/AboutPage';
 import { TableReservations } from './pages/TableReservations/TableReservations';
 import { Contacts } from './pages/Contacts/Contacts';
 import { MenuCategoriesPage } from './pages/Menu/MenuCategoriesPage';
@@ -16,9 +17,20 @@ interface SelectedMenuCategory {
 }
 
 export const App: React.FC = () => {
-  const [currentPage, setCurrentPage] = React.useState<'home' | 'reservations' | 'contacts' | 'menuCategories' | 'menuItems'>('home');
+  const [currentPage, setCurrentPage] = React.useState<'home' | 'about' | 'reservations' | 'contacts' | 'menuCategories' | 'menuItems'>('home');
   const [selectedCategory, setSelectedCategory] = React.useState<SelectedMenuCategory | null>(null);
   const [selectedCityCode, setSelectedCityCode] = React.useState<string | null>(null);
+
+  const goHome = () => {
+    setSelectedCityCode(null);
+    setCurrentPage('home');
+  };
+  const openMenuCategories = () => {
+    setSelectedCityCode(null);
+    setCurrentPage('menuCategories');
+  };
+  const openAbout = () => setCurrentPage('about');
+  const openContacts = () => setCurrentPage('contacts');
 
   return (
     <LanguageProvider>
@@ -26,7 +38,11 @@ export const App: React.FC = () => {
         <main className="main-content">
           {currentPage === 'home' ? (
             <>
-              <Header onContactsClick={() => setCurrentPage('contacts')} />
+              <Header
+                onAboutClick={openAbout}
+                onMenuClick={openMenuCategories}
+                onContactsClick={openContacts}
+              />
               <Hero onBookTable={() => setCurrentPage('reservations')} />
               <MenuCategories
                 onOpenMenu={(cityCode) => {
@@ -36,15 +52,21 @@ export const App: React.FC = () => {
               />
               <Footer />
             </>
+          ) : currentPage === 'about' ? (
+            <>
+              <Header
+                onAboutClick={openAbout}
+                onMenuClick={openMenuCategories}
+                onContactsClick={openContacts}
+              />
+              <AboutPage onBackHome={goHome} />
+            </>
           ) : currentPage === 'reservations' ? (
-            <TableReservations onBack={() => setCurrentPage('home')} />
+            <TableReservations onBack={goHome} />
           ) : currentPage === 'menuCategories' ? (
             <MenuCategoriesPage
               initialCityCode={selectedCityCode}
-              onBack={() => {
-                setSelectedCityCode(null);
-                setCurrentPage('home');
-              }}
+              onBack={goHome}
               onSelectCategory={(restaurantId, category) => {
                 setSelectedCityCode(null);
                 setSelectedCategory({ restaurantId, category });
@@ -58,7 +80,7 @@ export const App: React.FC = () => {
               onBack={() => setCurrentPage('menuCategories')}
             />
           ) : (
-            <Contacts onBack={() => setCurrentPage('home')} />
+            <Contacts onBack={goHome} />
           )}
         </main>
       </div>
