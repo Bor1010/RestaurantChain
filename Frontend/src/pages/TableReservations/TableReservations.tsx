@@ -204,7 +204,7 @@ export const TableReservations: React.FC<TableReservationsProps> = ({ onBack }) 
                 </option>
                 {restaurants.map((restaurant) => (
                   <option key={restaurant.restaurantId} value={restaurant.restaurantId}>
-                    {restaurant.name} — {restaurant.city}
+                    {restaurant.name} — {restaurant.cityName}
                   </option>
                 ))}
               </select>

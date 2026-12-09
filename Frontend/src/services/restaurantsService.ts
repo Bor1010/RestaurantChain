@@ -4,7 +4,8 @@ export interface Restaurant {
   name: string;
   description: string | null;
   address: string;
-  city: string;
+  cityName: string;
+  cityCode: string;
   phoneNumber: string | null;
   email: string | null;
   openingTime: string | null;
@@ -16,6 +17,8 @@ export interface AvailableTable {
   tableCode: string;
   capacity: number;
 }
+
+const restaurantRequests = new Map<string, Promise<Restaurant[]>>();
 
 export async function getAvailableTables(
   restaurantId: number,
@@ -39,17 +42,31 @@ export async function getAvailableTables(
   return response.json() as Promise<AvailableTable[]>;
 }
 
-export async function getRestaurants(languageCode: string): Promise<Restaurant[]> {
-  
-  const response = await fetch(
-    `/api/restaurants?languageCode=${encodeURIComponent(languageCode)}`,
-  );
-
-  if (!response.ok) {
-    throw new Error(`Unable to load restaurants: ${response.status}`);
+export function getRestaurants(languageCode: string): Promise<Restaurant[]> {
+  const existingRequest = restaurantRequests.get(languageCode);
+  if (existingRequest) {
+    return existingRequest;
   }
 
-  return response.json() as Promise<Restaurant[]>;
+  const request = fetch(
+    `/api/restaurants?languageCode=${encodeURIComponent(languageCode)}`,
+  ).then((response) => {
+    if (!response.ok) {
+      throw new Error(`Unable to load restaurants: ${response.status}`);
+    }
+
+    return response.json() as Promise<Restaurant[]>;
+  });
+
+  restaurantRequests.set(languageCode, request);
+  const clearRequest = () => {
+    if (restaurantRequests.get(languageCode) === request) {
+      restaurantRequests.delete(languageCode);
+    }
+  };
+  void request.then(clearRequest, clearRequest);
+
+  return request;
 }
 
 export interface CreateVisitorRequest {

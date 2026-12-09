@@ -5,34 +5,39 @@ import arrowLeftImg from './Images/ArrowLeft.png';
 import arrowRightImg from './Images/ArrowRight.png';
 import ashDodImg from './Images/Ashdod.png';
 import ashkelonImg from './Images/Ashkelon.png';
-import batYamImg from './Images/Bat Yam.png';
+import batYamImg from './Images/Bat-Yam.png';
 import haifaImg from './Images/Haifa.png';
 import herzliyaImg from './Images/Herzliya.png';
 import jerusalemImg from './Images/Jerusalem.png';
 import netanyaImg from './Images/Netanya.png';
-import telAvivImg from './Images/Tel Aviv.png';
+import telAvivImg from './Images/Tel-Aviv.png';
 import { useLanguage, useTranslations } from '../../locales/LanguageContext';
 import { getRestaurants } from '../../services/restaurantsService';
 
 interface MenuCategoriesProps {
-  onOpenMenu: () => void;
+  onOpenMenu: (cityCode: string) => void;
+}
+
+interface City {
+  cityCode: string;
+  cityName: string;
 }
 
 const cityImages: Record<string, string> = {
-  Ashdod: ashDodImg,
-  Ashkelon: ashkelonImg,
-  'Bat Yam': batYamImg,
-  Haifa: haifaImg,
-  Herzliya: herzliyaImg,
-  Jerusalem: jerusalemImg,
-  Netanya: netanyaImg,
-  'Tel Aviv': telAvivImg,
+  ASHDOD: ashDodImg,
+  ASHKELON: ashkelonImg,
+  'BAT-YAM': batYamImg,
+  HAIFA: haifaImg,
+  HERZLIYA: herzliyaImg,
+  JERUSALEM: jerusalemImg,
+  NETANYA: netanyaImg,
+  'TEL-AVIV': telAvivImg,
 };
 
 export const MenuCategories: React.FC<MenuCategoriesProps> = ({ onOpenMenu }) => {
   const t = useTranslations();
   const { language } = useLanguage();
-  const [cities, setCities] = useState<string[]>([]);
+  const [cities, setCities] = useState<City[]>([]);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -43,7 +48,13 @@ export const MenuCategories: React.FC<MenuCategoriesProps> = ({ onOpenMenu }) =>
     getRestaurants(language)
       .then((restaurants) => {
         if (isCurrentRequest) {
-          setCities([...new Set(restaurants.map((restaurant) => restaurant.city))]);
+          const uniqueCities = new Map<string, City>();
+          restaurants.forEach(({ cityCode, cityName }) => {
+            if (!uniqueCities.has(cityCode)) {
+              uniqueCities.set(cityCode, { cityCode, cityName });
+            }
+          });
+          setCities([...uniqueCities.values()]);
         }
       })
       .catch(() => {
@@ -113,11 +124,16 @@ export const MenuCategories: React.FC<MenuCategoriesProps> = ({ onOpenMenu }) =>
 
             <div className="cities-track" ref={trackRef} onScroll={updateArrows}>
               {cities.map((city) => (
-                <button key={city} type="button" className="city-card" onClick={onOpenMenu}>
-                  <h3 className="city-title">{city}</h3>
+                <button
+                  key={city.cityCode}
+                  type="button"
+                  className="city-card"
+                  onClick={() => onOpenMenu(city.cityCode)}
+                >
+                  <h3 className="city-title">{city.cityName}</h3>
                   <img
-                    src={cityImages[city]}
-                    alt={city}
+                    src={cityImages[city.cityCode.toUpperCase()]}
+                    alt={city.cityName}
                     className="city-image"
                   />
                 </button>

@@ -15,9 +15,9 @@ function groupByCity(restaurants: Restaurant[]): [string, Restaurant[]][] {
   const groups = new Map<string, Restaurant[]>();
 
   for (const restaurant of restaurants) {
-    const cityRestaurants = groups.get(restaurant.city) ?? [];
+    const cityRestaurants = groups.get(restaurant.cityName) ?? [];
     cityRestaurants.push(restaurant);
-    groups.set(restaurant.city, cityRestaurants);
+    groups.set(restaurant.cityName, cityRestaurants);
   }
 
   return [...groups.entries()];

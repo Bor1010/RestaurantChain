@@ -18,6 +18,7 @@ interface SelectedMenuCategory {
 export const App: React.FC = () => {
   const [currentPage, setCurrentPage] = React.useState<'home' | 'reservations' | 'contacts' | 'menuCategories' | 'menuItems'>('home');
   const [selectedCategory, setSelectedCategory] = React.useState<SelectedMenuCategory | null>(null);
+  const [selectedCityCode, setSelectedCityCode] = React.useState<string | null>(null);
 
   return (
     <LanguageProvider>
@@ -27,15 +28,25 @@ export const App: React.FC = () => {
             <>
               <Header onContactsClick={() => setCurrentPage('contacts')} />
               <Hero onBookTable={() => setCurrentPage('reservations')} />
-              <MenuCategories onOpenMenu={() => setCurrentPage('menuCategories')} />
+              <MenuCategories
+                onOpenMenu={(cityCode) => {
+                  setSelectedCityCode(cityCode);
+                  setCurrentPage('menuCategories');
+                }}
+              />
               <Footer />
             </>
           ) : currentPage === 'reservations' ? (
             <TableReservations onBack={() => setCurrentPage('home')} />
           ) : currentPage === 'menuCategories' ? (
             <MenuCategoriesPage
-              onBack={() => setCurrentPage('home')}
+              initialCityCode={selectedCityCode}
+              onBack={() => {
+                setSelectedCityCode(null);
+                setCurrentPage('home');
+              }}
               onSelectCategory={(restaurantId, category) => {
+                setSelectedCityCode(null);
                 setSelectedCategory({ restaurantId, category });
                 setCurrentPage('menuItems');
               }}

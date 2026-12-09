@@ -7,11 +7,12 @@ import { getMenuCategories, type MenuCategory } from '../../services/menuService
 import { getRestaurantCookie, setRestaurantCookie } from './restaurantCookie';
 
 interface MenuCategoriesPageProps {
+  initialCityCode: string | null;
   onBack: () => void;
   onSelectCategory: (restaurantId: number, category: MenuCategory) => void;
 }
 
-export const MenuCategoriesPage: React.FC<MenuCategoriesPageProps> = ({ onBack, onSelectCategory }) => {
+export const MenuCategoriesPage: React.FC<MenuCategoriesPageProps> = ({ initialCityCode, onBack, onSelectCategory }) => {
   const t = useTranslations();
   const { language } = useLanguage();
   const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
@@ -36,7 +37,15 @@ export const MenuCategoriesPage: React.FC<MenuCategoriesPageProps> = ({ onBack, 
 
         setRestaurants(loaded);
         const savedId = getRestaurantCookie();
-        const initial = loaded.find((r) => r.restaurantId === savedId) ?? loaded[0];
+        const restaurantForCity = initialCityCode
+          ? loaded.find((restaurant) => restaurant.cityCode === initialCityCode)
+          : undefined;
+        const initial = restaurantForCity
+          ?? loaded.find((restaurant) => restaurant.restaurantId === savedId)
+          ?? loaded[0];
+        if (restaurantForCity) {
+          setRestaurantCookie(restaurantForCity.restaurantId);
+        }
         setRestaurantId((current) => current ?? initial?.restaurantId ?? null);
       })
       .catch(() => {
@@ -124,7 +133,7 @@ export const MenuCategoriesPage: React.FC<MenuCategoriesPageProps> = ({ onBack, 
                 )}
                 {restaurants.map((restaurant) => (
                   <option key={restaurant.restaurantId} value={restaurant.restaurantId}>
-                    {restaurant.name} — {restaurant.city}
+                    {restaurant.name} — {restaurant.cityName}
                   </option>
                 ))}
               </select>

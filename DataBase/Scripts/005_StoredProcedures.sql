@@ -53,7 +53,8 @@ BEGIN
         rt.Name,
         rt.Description,
         r.Address,
-        c.CityName,
+        COALESCE(ct.CityName, c.CityName) AS CityName,
+        UPPER(c.CityName) as CityCode,
         r.PhoneNumber,
         r.Email,
         r.OpeningTime,
@@ -61,9 +62,10 @@ BEGIN
     FROM Restaurants r
     INNER JOIN Cities c ON r.CityId = c.CityId
     INNER JOIN RestaurantTranslations rt ON r.RestaurantId = rt.RestaurantId
+    LEFT JOIN CitiesTranslations ct ON r.CityId = ct.CityId AND ct.LanguageCode = @LanguageCode
     WHERE r.IsActive = 1 
         AND rt.LanguageCode = @LanguageCode
-    ORDER BY rt.Name
+    ORDER BY CityName
 END
 GO
 

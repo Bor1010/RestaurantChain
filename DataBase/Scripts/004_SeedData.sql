@@ -9,13 +9,13 @@ GO
 -- ====================================================================
 INSERT INTO Cities (CityName)
 VALUES
-    ('Tel Aviv'),
+    ('Tel-Aviv'),
     ('Jerusalem'),
     ('Ashkelon'),
     ('Ashdod'),
     ('Herzliya'),
     ('Netanya'),
-    ('Bat Yam'),
+    ('Bat-Yam'),
     ('Haifa')
 GO
 
