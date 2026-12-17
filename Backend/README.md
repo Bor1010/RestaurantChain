@@ -24,4 +24,7 @@ Endpoints:
 - `GET /health`
 - `GET /api/restaurants?languageCode=en`
 
+Reservation dates and times are interpreted in the `Asia/Jerusalem` time zone.
+Availability searches and reservation creation reject times that are not in the future.
+
 Use user secrets or environment variables for production connection strings.

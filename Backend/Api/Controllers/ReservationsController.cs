@@ -7,6 +7,8 @@ namespace RestaurantChain.Api.Controllers;
 [Route("api/reservations")]
 public sealed class ReservationsController(IReservationService reservationService) : ControllerBase
 {
+	private static readonly TimeZoneInfo RestaurantTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Asia/Jerusalem");
+
 	[HttpPost("visitors")]
 	public async Task<ActionResult> GetOrCreateVisitor([FromBody] CreateVisitorRequest request, CancellationToken cancellationToken)
 	{
@@ -30,6 +32,11 @@ public sealed class ReservationsController(IReservationService reservationServic
 		if (request.ReservationEndTime <= request.ReservationTime)
 		{
 			return BadRequest("ReservationEndTime must be later than ReservationTime.");
+		}
+
+		if (!IsFutureReservation(request.ReservationDate, request.ReservationTime))
+		{
+			return BadRequest("Reservation date and time must be in the future.");
 		}
 
 		var reservation = await reservationService.CreateReservationAsync(request, cancellationToken);
@@ -86,6 +93,17 @@ public sealed class ReservationsController(IReservationService reservationServic
 			return BadRequest("RestaurantId and RequiredCapacity must be positive.");
 		}
 
+		if (!IsFutureReservation(reservationDate, reservationTime))
+		{
+			return BadRequest("Reservation date and time must be in the future.");
+		}
+
         return Ok(await reservationService.GetAvailableTablesAsync(restaurantId, reservationDate, reservationTime, requiredCapacity, cancellationToken));
     }
+
+	private static bool IsFutureReservation(DateOnly date, TimeOnly time)
+	{
+		var now = TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, RestaurantTimeZone);
+		return date.ToDateTime(time) > now.DateTime;
+	}
 }

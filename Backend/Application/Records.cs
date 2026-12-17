@@ -43,7 +43,7 @@ public sealed record Reservation(
     int NumberOfGuests,
     TimeOnly ReservationEndTime,
     string RestaurantName,
-    int TableNumber);
+    string TableCode);
 
 public sealed record ReservationDetails(
     int ReservationId,

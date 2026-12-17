@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './TableReservations.css';
 import { useLanguage, useTranslations } from '../../locales/LanguageContext';
+import { getRestaurantDateTime, isFutureReservation } from './reservationTime';
 import {
   createReservation,
   getAvailableTables,
@@ -47,9 +48,18 @@ export const TableReservations: React.FC<TableReservationsProps> = ({ onBack }) 
   const [bookingError, setBookingError] = useState(false);
   const [reservationNumber, setReservationNumber] = useState<string | null>(null);
   const [pendingReservation, setPendingReservation] = useState<PendingReservation | null>(null);
-  const today = new Date().toISOString().split('T')[0];
+  const [reservationDate, setReservationDate] = useState('');
+  const [reservationTime, setReservationTime] = useState('');
+  const [now, setNow] = useState(() => new Date());
+  const [timeError, setTimeError] = useState(false);
+  const [searchError, setSearchError] = useState(false);
+  const today = getRestaurantDateTime(now).date;
   const guestLabel = guests === 1 ? t.reservations.guest : t.reservations.guestsMany;
 
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     let isCurrentRequest = true;
@@ -115,6 +125,14 @@ export const TableReservations: React.FC<TableReservationsProps> = ({ onBack }) 
                 return;
               }
 
+              if (!isFutureReservation(pendingReservation.reservationDate, pendingReservation.reservationTime, new Date())) {
+                setShowContactForm(false);
+                setPendingReservation(null);
+                setTimeError(true);
+                setNow(new Date());
+                return;
+              }
+
               setIsBooking(true);
               setBookingError(false);
 
@@ -144,7 +162,14 @@ export const TableReservations: React.FC<TableReservationsProps> = ({ onBack }) 
                 setReservationNumber(reservation.reservationNumber);
                 setIsBookingConfirmed(true);
               } catch {
-                setBookingError(true);
+                if (!isFutureReservation(pendingReservation.reservationDate, pendingReservation.reservationTime, new Date())) {
+                  setShowContactForm(false);
+                  setPendingReservation(null);
+                  setTimeError(true);
+                  setNow(new Date());
+                } else {
+                  setBookingError(true);
+                }
               } finally {
                 setIsBooking(false);
               }
@@ -154,11 +179,17 @@ export const TableReservations: React.FC<TableReservationsProps> = ({ onBack }) 
 
             setIsSearching(true);
             setShowNoAvailability(false);
+            setSearchError(false);
+            setTimeError(false);
 
             try {
               const restaurantId = Number(formData.get('restaurantId'));
-              const reservationDate = String(formData.get('reservationDate'));
-              const reservationTime = String(formData.get('reservationTime'));
+
+              if (!isFutureReservation(reservationDate, reservationTime, new Date())) {
+                setTimeError(true);
+                setNow(new Date());
+                return;
+              }
 
               const availableTables = await getAvailableTables(
                 restaurantId,
@@ -178,6 +209,13 @@ export const TableReservations: React.FC<TableReservationsProps> = ({ onBack }) 
                   numberOfGuests: guests,
                 });
                 setShowContactForm(true);
+              }
+            } catch {
+              if (!isFutureReservation(reservationDate, reservationTime, new Date())) {
+                setTimeError(true);
+                setNow(new Date());
+              } else {
+                setSearchError(true);
               }
             } finally {
               setIsSearching(false);
@@ -214,18 +252,32 @@ export const TableReservations: React.FC<TableReservationsProps> = ({ onBack }) 
           <div className="reservation-grid">
             <label>
               <span>{t.reservations.date}</span>
-              <input name="reservationDate" type="date" min={today} required />
+              <input
+                name="reservationDate"
+                type="date"
+                min={today}
+                value={reservationDate}
+                onChange={(event) => {
+                  setReservationDate(event.target.value);
+                  setReservationTime('');
+                  setTimeError(false);
+                }}
+                required
+              />
             </label>
 
             <label>
               <span>{t.reservations.time}</span>
               <div className="reservation-select">
-                <select name="reservationTime" required defaultValue="">
+                <select name="reservationTime" required value={reservationTime} onChange={(event) => {
+                  setReservationTime(event.target.value);
+                  setTimeError(false);
+                }}>
                   <option value="" disabled>
                     {t.reservations.chooseTime}
                   </option>
                   {timeSlots.map((time) => (
-                    <option key={time} value={time}>
+                    <option key={time} value={time} disabled={!!reservationDate && !isFutureReservation(reservationDate, time, now)}>
                       {time}
                     </option>
                   ))}
@@ -263,6 +315,12 @@ export const TableReservations: React.FC<TableReservationsProps> = ({ onBack }) 
           {showNoAvailability && (
             <p className="reservation-message" role="alert">
               {t.reservations.noAvailability}
+            </p>
+          )}
+
+          {(timeError || searchError) && (
+            <p className="reservation-message" role="alert">
+              {timeError ? t.reservations.pastTime : t.reservations.searchError}
             </p>
           )}
 
@@ -314,6 +372,14 @@ export const TableReservations: React.FC<TableReservationsProps> = ({ onBack }) 
 
               <button type="submit" className="reservation-submit" disabled={isBooking}>
                 {isBooking ? t.reservations.booking : t.reservations.bookTable}
+              </button>
+              <button type="button" className="reservation-change-button" disabled={isBooking} onClick={() => {
+                setShowContactForm(false);
+                setPendingReservation(null);
+                setBookingError(false);
+                setNow(new Date());
+              }}>
+                {t.reservations.changeTime}
               </button>
             </>
           )}

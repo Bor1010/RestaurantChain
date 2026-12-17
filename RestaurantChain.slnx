@@ -9,4 +9,5 @@
   <Folder Name="/Backend/Infrastructure/">
     <Project Path="Backend/Infrastructure/RestaurantChain.Infrastructure.csproj" />
   </Folder>
+  <Project Path="ServicesTest/ServicesTest.csproj" Id="e168db61-3c67-4669-905b-83ba0d2cdf66" />
 </Solution>

@@ -71,7 +71,7 @@ public sealed class ReservationService (IDbConnectionFactory connectionFactory) 
                 reader.GetInt32(reader.GetOrdinal("NumberOfGuests")),
                 TimeOnly.FromTimeSpan(reader.GetTimeSpan(reader.GetOrdinal("ReservationEndTime"))),
                 reader.GetString(reader.GetOrdinal("RestaurantName")),
-                reader.GetInt32(reader.GetOrdinal("TableNumber"))));
+                reader.GetString(reader.GetOrdinal("TableCode"))));
         }
 
         return reservations;
