@@ -7,6 +7,12 @@ namespace RestaurantChain.Api.Controllers;
 [Route("api/restaurants")]
 public sealed class RestaurantsController(IRestaurantService restaurantService) : ControllerBase
 {
+    [HttpGet("Test")]
+    public ActionResult ServiceTest(CancellationToken cancellationToken = default)
+    {
+        return Ok("Hello All !!!!!!!!!!!!");
+    }
+
     [HttpGet]
     public async Task<ActionResult> GetAllRestaurants([FromQuery] string languageCode = "en", CancellationToken cancellationToken = default)
     {
