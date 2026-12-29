@@ -1,0 +1,35 @@
+CREATE USER RestaurantChain FROM EXTERNAL PROVIDER;
+GO
+
+GRANT EXECUTE ON OBJECT::dbo.usp_GetAllRestaurants
+TO RestaurantChain;
+
+GRANT EXECUTE ON OBJECT::dbo.usp_GetMenuCategories
+TO RestaurantChain;
+
+GRANT EXECUTE ON OBJECT::dbo.usp_GetMenuItemsByCategory
+TO RestaurantChain;
+
+GRANT EXECUTE ON OBJECT::rsn.GetOrCreateVisitor
+TO RestaurantChain;
+
+GRANT EXECUTE ON OBJECT::rsn.CreateReservation
+TO RestaurantChain;
+
+GRANT EXECUTE ON OBJECT::rsn.GetVisitorReservations
+TO RestaurantChain;
+
+GRANT EXECUTE ON OBJECT::rsn.GetReservationDetails
+TO RestaurantChain;
+
+GRANT EXECUTE ON OBJECT::rsn.UpdateReservationStatus
+TO RestaurantChain;
+
+GRANT EXECUTE ON OBJECT::rsn.GetAvailableTables
+TO RestaurantChain;
+GO
+
+
+
+--as option
+--GRANT EXECUTE ON SCHEMA::rsn TO RestaurantChain;

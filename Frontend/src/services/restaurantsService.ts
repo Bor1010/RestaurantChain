@@ -1,3 +1,5 @@
+import { getApiUrl } from './apiUrl';
+
 export interface Restaurant {
   restaurantId: number;
   code: string;
@@ -33,7 +35,7 @@ export async function getAvailableTables(
     requiredCapacity: String(requiredCapacity),
   });
 
-  const response = await fetch(`/api/reservations/available-tables?${query}`);
+  const response = await fetch(getApiUrl(`/api/reservations/available-tables?${query}`));
 
   if (!response.ok) {
     throw new Error(`Unable to load available tables: ${response.status}`);
@@ -49,7 +51,7 @@ export function getRestaurants(languageCode: string): Promise<Restaurant[]> {
   }
 
   const request = fetch(
-    `/api/restaurants?languageCode=${encodeURIComponent(languageCode)}`,
+    getApiUrl(`/api/restaurants?languageCode=${encodeURIComponent(languageCode)}`),
   ).then((response) => {
     if (!response.ok) {
       throw new Error(`Unable to load restaurants: ${response.status}`);
@@ -78,7 +80,7 @@ export interface CreateVisitorRequest {
 }
 
 export async function getOrCreateVisitor(request: CreateVisitorRequest): Promise<number> {
-  const response = await fetch('/api/reservations/visitors', {
+  const response = await fetch(getApiUrl('/api/reservations/visitors'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(request),
@@ -110,7 +112,7 @@ export interface CreatedReservation {
 
 export async function createReservation(request: CreateReservationRequest): Promise<CreatedReservation> {
   
-  const response = await fetch('/api/reservations/reserve', {
+  const response = await fetch(getApiUrl('/api/reservations/reserve'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(request),

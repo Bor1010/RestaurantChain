@@ -1,3 +1,5 @@
+import { getApiUrl } from './apiUrl';
+
 export interface MenuCategory {
   categoryId: number;
   name: string;
@@ -19,7 +21,7 @@ export interface MenuItem {
 
 export async function getMenuCategories(restaurantId: number, languageCode: string): Promise<MenuCategory[]> {
   const query = new URLSearchParams({ restaurantId: String(restaurantId), languageCode });
-  const response = await fetch(`/api/menu/categories?${query}`);
+  const response = await fetch(getApiUrl(`/api/menu/categories?${query}`));
 
   if (!response.ok) {
     throw new Error(`Unable to load menu categories: ${response.status}`);
@@ -34,7 +36,7 @@ export async function getMenuItems(restaurantId: number, categoryId: number, lan
     categoryId: String(categoryId),
     languageCode,
   });
-  const response = await fetch(`/api/menu/menuItems?${query}`);
+  const response = await fetch(getApiUrl(`/api/menu/menuItems?${query}`));
 
   if (!response.ok) {
     throw new Error(`Unable to load menu items: ${response.status}`);
