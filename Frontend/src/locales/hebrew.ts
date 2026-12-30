@@ -102,7 +102,7 @@ export const hebrew: Translations = {
   },
   about: {
     description: 'רשת מסעדות זו נוצרה כדי ללמוד על אפשרויות הפיתוח בעזרת בינה מלאכותית.',
-    developer: 'מפתח: Boris',
+    developer: 'מפתח: בוריס ספיבק',
     backHome: 'חזרה לדף הבית',
   },
 };

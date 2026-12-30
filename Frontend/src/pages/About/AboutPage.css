@@ -63,7 +63,7 @@
 .about-description {
   color: #ffffff;
   font-family: var(--font-serif);
-  font-size: clamp(28px, 4.5vw, 52px);
+  font-size: clamp(18px, 4.5vw, 32px);
   font-weight: 500;
   letter-spacing: 0.06em;
   line-height: 1.35;
@@ -73,7 +73,7 @@
 .about-developer {
   margin-top: 28px;
   color: var(--color-gold-light);
-  font-size: clamp(16px, 2vw, 20px);
+  font-size: clamp(16px, 2vw, 30px);
   font-weight: 500;
 }
 

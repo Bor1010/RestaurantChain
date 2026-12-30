@@ -106,7 +106,7 @@ export const russian: Translations = {
   },
   about: {
     description: 'Данная сеть ресторанов была создана с целью изучения возможностей разработки с помощью ИИ.',
-    developer: 'Разработчик: Boris',
+    developer: 'Разработчик: Борис Спивак',
     backHome: 'На главную',
   },
 };

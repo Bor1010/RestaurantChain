@@ -101,7 +101,7 @@ export const english = {
   },
   about: {
     description: 'This restaurant chain was created to explore the possibilities of development with AI.',
-    developer: 'Developer: Boris',
+    developer: 'Developer: Boris Spivak',
     backHome: 'Back to home',
   },
 };
