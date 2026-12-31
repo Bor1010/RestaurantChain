@@ -1,5 +1,6 @@
 
 export const english = {
+  documentTitle: 'MEAT & FISH - Restaurant chain in Israel',
   header: {
     logoLeft: 'MEAT',
     logoRight: 'FISH',

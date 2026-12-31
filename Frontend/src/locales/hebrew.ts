@@ -1,6 +1,7 @@
 import type { Translations } from './types';
 
 export const hebrew: Translations = {
+  documentTitle: 'בשר ודגים - רשת מסעדות בישראל',
   header: {
     logoLeft: 'בשר',
     logoRight: 'דגים',

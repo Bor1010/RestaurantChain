@@ -1,6 +1,7 @@
 import type { Translations } from './types';
 
 export const russian: Translations = {
+  documentTitle: 'МЯСО И РЫБА - Сеть ресторанов в Израиле',
   header: {
     logoLeft: 'МЯСО',
     logoRight: 'РЫБА',

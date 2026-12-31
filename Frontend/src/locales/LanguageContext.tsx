@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { Language, Translations } from './types';
 import { russian } from './russian';
 import { english } from './english';
@@ -28,6 +28,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setLanguageState(nextLanguage);
     setLanguageCookie(nextLanguage);
   };
+
+  useEffect(() => {
+    document.title = translationsByLanguage[language].documentTitle;
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'he' ? 'rtl' : 'ltr';
+  }, [language]);
 
   const value = useMemo<LanguageContextValue>(
     () => ({ language, setLanguage, t: translationsByLanguage[language] }),
